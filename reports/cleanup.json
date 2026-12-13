@@ -1,0 +1,9 @@
+{
+  "source_lines": 1067371,
+  "missing_customer_before_cleanup": 243007,
+  "exact_repeats": 34335,
+  "identified_unique_lines": 797885,
+  "sales_lines": 776577,
+  "return_lines": 17586,
+  "other_excluded": 3722
+}

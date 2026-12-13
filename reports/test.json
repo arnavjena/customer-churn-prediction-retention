@@ -1,0 +1,9 @@
+{
+  "model": "Boosted trees",
+  "average_precision": 0.4276557881459101,
+  "brier": 0.1554811209701598,
+  "roc_auc": 0.7590846712274956,
+  "base": 0.20235934664246824,
+  "mean_risk": 0.3253024893829401,
+  "unique_train": 2237
+}

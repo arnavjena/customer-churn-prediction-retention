@@ -1,0 +1,73 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Who should we invite back? | Arnav Jena</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f9;color:#142942;font:16px/1.5 system-ui,sans-serif;--green:#007958;--blue:#3552b2;--line:#dde3eb;--muted:#50637a}
+.wrap{max-width:1180px;margin:auto;padding:0 30px}header{background:#112842;color:white}header .wrap,.line,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header .wrap{min-height:58px;font-size:14px}header span{color:#c9d8e8}.lead{margin:30px 0 24px}h1,h2,p{margin:0}h1{font-size:clamp(28px,3.2vw,40px);line-height:1.2;letter-spacing:-1.35px}h2{font-size:19px;letter-spacing:-.35px}
+p{color:var(--muted);margin-top:6px}button,input{font:inherit}button{cursor:pointer;background:white;border:1px solid #cbd4e0;border-radius:7px;color:#1b3859;font-size:14px;font-weight:600;padding:9px 14px}
+button:hover{background:#eef3fb}nav{justify-content:start;gap:4px;margin-top:18px}nav button[aria-pressed=true],.primary{color:white;background:#17395e;border-color:#17395e}.primary:hover{background:#28517e}
+.grid{display:grid;grid-template-columns:286px 1fr;gap:18px}section,aside,.kpis{border:1px solid var(--line);background:white;border-radius:14px;padding:22px;min-width:0}
+aside{display:flex;flex-direction:column;gap:22px}.reset{padding:3px;border:none;color:var(--blue)}label{display:block;font-size:14px;font-weight:600}
+output{color:var(--green);font-weight:700;font-size:17px}input{display:block;width:100%;margin:10px 0 5px;accent-color:var(--green);cursor:pointer}
+small,.muted,footer{display:block;font-size:14px;color:var(--muted);font-weight:400}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:20px;margin-bottom:16px}
+.kpis div{padding-left:14px;border-left:1px solid var(--line)}.kpis div:first-child{border:none;padding:0}
+.kpis b{display:block;font-size:clamp(21px,2.2vw,31px);letter-spacing:-.8px;font-variant-numeric:tabular-nums}
+#net,#roi{color:var(--green)}.tag{font-size:13px;font-weight:650;background:#e6f4ed;color:#046044;border-radius:4px;padding:4px 9px}
+.chart{margin:18px 0}.barrow{display:grid;grid-template-columns:158px 1fr 80px;gap:12px;align-items:center;font-size:14px;padding:7px 0}.barrow strong{text-align:right}
+.track{position:relative;background:#f0f3f7;height:19px;border-radius:4px}.bar{position:absolute;height:100%;border-radius:4px}.note{padding:13px 16px;border-radius:8px;background:#eef3fc;color:#264776;font-size:15px}
+#caution{font-size:14px;margin-top:14px}.stack{min-width:0}section.list{margin:18px 0}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px;text-align:right}td,th{padding:12px;border-bottom:1px solid var(--line)}td:first-child,th:first-child{text-align:left}th{background:#f4f7fa;color:var(--muted)}.scroll{overflow:auto;margin-top:18px}summary{cursor:pointer;font-weight:600}details{margin-bottom:14px}footer{padding:15px 0 36px}a{color:var(--blue)}button:disabled{opacity:.55;cursor:default}
+@media(max-width:900px){.grid{grid-template-columns:1fr}aside{display:grid;grid-template-columns:1fr 1fr}aside>.line{grid-column:1/-1}.wrap{padding:0 16px}}
+@media(max-width:600px){.kpis{grid-template-columns:1fr 1fr}.kpis div{padding-left:0;border:none}.barrow{grid-template-columns:106px 1fr 64px;gap:7px}section,.kpis,aside{padding:15px}aside{grid-template-columns:1fr;gap:16px}.line{flex-wrap:wrap}nav button{padding:9px 8px}header .wrap{font-size:13px}.tag{font-size:12px}h2{font-size:18px}}
+</style></head><body>
+<header><div class="wrap"><b>Customer retention &nbsp; / &nbsp; Retail</b><span>Arnav Jena</span></div></header>
+<main class="wrap">
+<div class="lead"><h1>Who should we invite back?</h1><p>Plan an offer for repeat shoppers who might go 90 days without buying again.</p>
+<nav aria-label="Choose a customer group"><button id="past" aria-pressed="true">September 2011 · Replay</button><button id="future" aria-pressed="false">December 2011 · Forecast</button></nav></div>
+<div class="grid"><aside><div class="line"><h2>Offer settings</h2><button class="reset" id="reset">Reset</button></div>
+<label><span class="row">Contact limit <output id="n"></output></span><input type="range" id="limit" min="10" max="500" step="10" value="150"> <small>We skip offers expected to lose money or break even.</small></label>
+<label><span class="row">Cost per contact <output id="c"></output></span><input type="range" id="cost" min="0.5" max="15" step="0.5" value="3.5"><small>Includes the message and the full offer budget.</small></label>
+<label><span class="row">Offer success <output id="s"></output></span><input type="range" id="save" min="0" max="50" value="20"><small>Share of shoppers who would have left but return because of the offer.</small></label>
+<label><span class="row">Profit margin <output id="m"></output></span><input type="range" id="margin" min="5" max="70" value="35"><small>Share of a sale left after variable costs, before the offer.</small></label>
+</aside>
+<div class="stack"><div class="kpis" aria-live="polite"><div><small>People to contact</small><b id="people"></b></div><div><small>Campaign cost</small><b id="spent"></b></div><div><small>Estimated net gain</small><b id="net"></b></div><div><small>Return on cost</small><b id="roi"></b></div></div>
+<section><div class="line"><h2>Which approach pays off?</h2><span class="tag">Simulation</span></div>
+<p id="subtitle"></p><div class="chart" id="chart"></div>
+<div class="note" id="insight"></div><p id="caution"></p></section></div></div>
+<section class="list"><div class="line"><h2>Priority list</h2><button id="download" class="primary">Download shortlist (.csv)</button></div>
+<p id="listtext"></p><div class="scroll"><table><thead><tr><th>Shopper</th><th>Orders</th><th>Days since last order</th><th>Typical value*</th><th>Risk of leaving</th><th>Predicted gain</th></tr></thead><tbody id="body"></tbody></table></div>
+<p class="muted">*Typical order capped at £300 and reduced for returns. Shopper codes only identify rows within this example.</p></section>
+<details><summary>How do these numbers work?</summary><p>We use six months of shopping history. Eligible shoppers placed at least two orders, including one within the past 60 days. Each offer must have a positive predicted gain to qualify.</p><p>Predicted gain = risk of leaving × offer success × typical value × profit margin − contact cost. A 50% risk, a 20% success rate, a £200 order and a 35% margin give £7 before a £3.50 contact cost. Net gain is £3.50.</p><p>September uses actual 90-day gaps to estimate results after selecting shoppers. December uses predictions only. No offer outcomes are available. All comparisons use the same number of contacts. Return on cost is net gain divided by campaign cost.</p></details>
+<footer>Source · <a href="https://doi.org/10.24432/C5CG6D">Daqing Chen, Online Retail II, UCI</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Cleaned and grouped by shopper.</footer></main>
+<script>
+const sep=__september__,dec=__december__;
+const $=id=>document.getElementById(id), gbp=(n,d=0)=>n.toLocaleString('en-GB',{style:'currency',currency:'GBP',minimumFractionDigits:d,maximumFractionDigits:d}),pct=n=>(100*n).toFixed(1)+'%';
+let forecast=false,queue=[];
+function render(){
+const limit=+$('limit').value,cost=+$('cost').value,save=+$('save').value/100,margin=+$('margin').value/100;
+$('n').textContent=limit;$('s').textContent=Math.round(save*100)+'%';$('m').textContent=Math.round(margin*100)+'%';$('c').textContent=gbp(cost,2);
+const rows=(forecast?dec:sep).map(([risk,value,orders,days,change,returns,id,left])=>({risk,value,orders,days,id,left,gain:risk*value*save*margin-cost}));
+const sorted=k=>[...rows].sort((a,b)=>b[k]-a[k]);
+queue=sorted('gain').filter(x=>x.gain>0).slice(0,limit);
+const n=queue.length,spend=n*cost,groups=[queue,...['risk','value','days'].map(k=>sorted(k).slice(0,n))];
+const total=(a,f)=>a.reduce((v,x)=>v+f(x),0);
+const bars=groups.map(g=>total(g,x=>(forecast?x.risk:x.left)*x.value*save*margin-cost));
+const gain=bars[0],low=Math.min(0,...bars),high=Math.max(0,...bars),scale=100/(high-low||1);
+$('people').textContent=n;$('spent').textContent=gbp(spend,spend%1?2:0);$('net').textContent=gbp(gain);$('roi').textContent=n?pct(gain/spend):'—';
+for(const id of ['net','roi']) $(id).style.color=gain<0?'#ae4033':'#007958';
+$('subtitle').textContent=forecast?'Forecast for 1,639 eligible shoppers. We don’t know who returned.':'We know which of the 1,102 shoppers stopped buying. We estimate how many an offer might bring back.';
+$('chart').innerHTML=bars.map((v,i)=>'<div class="barrow"><span>'+['Risk and order value','Highest risk','Largest orders','Longest absence'][i]+'</span><div class="track"><div class="bar" style="left:'+((Math.min(v,0)-low)*scale)+'%;width:'+(Math.abs(v)*scale)+'%;background:'+(v<0?'#be5443':i?'#829cc6':'#008465')+'"></div></div><strong>'+gbp(v)+'</strong></div>').join('');
+const count=total(queue,x=>forecast?x.risk:x.left);
+$('insight').textContent=!n?'Skip this campaign. No offer has a positive predicted gain at these settings.':(forecast?'About '+Math.round(count)+' of the '+n+' selected shoppers may stop buying. ':count+' of the '+n+' selected shoppers stopped buying. ')+'At this success rate, the offer could bring back about '+(count*save).toFixed(1)+' shoppers on average.'+(gain<0?' This scenario loses money.':'');
+$('caution').textContent='The model overestimated September risk (32.5% predicted, 20.2% observed). '+(forecast?'Treat this forecast cautiously.':'The model forecast '+gbp(total(queue,x=>x.gain))+' before we checked outcomes.')+' No offers were sent in this study.';
+$('body').innerHTML=queue.slice(0,5).map(x=>'<tr>'+[x.id,x.orders,Math.floor(x.days),gbp(x.value,2),pct(x.risk),gbp(x.gain,2)].map(t=>'<td>'+t+'</td>').join('')+'</tr>').join('');
+$('listtext').textContent='Showing '+Math.min(n,5)+' of '+n+' shoppers, ranked by predicted gain before seeing outcomes.';
+$('download').disabled=!n;
+}
+for(const el of document.querySelectorAll('input'))el.oninput=render;
+for(const id of ['past','future'])$(id).onclick=()=>{forecast=id==='future';$('past').setAttribute('aria-pressed',!forecast);$('future').setAttribute('aria-pressed',forecast);render()};
+$('reset').onclick=()=>{for(const el of document.querySelectorAll('input'))el.value=el.defaultValue;render()};
+$('download').onclick=()=>{const csv=['case,orders,days_since,adjusted_value_gbp,risk,predicted_gain_gbp',...queue.map(x=>[x.id,x.orders,x.days,x.value,x.risk,x.gain.toFixed(2)].join(','))].join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download=(forecast?'december':'september')+'-shortlist.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+render();
+</script></body></html>
