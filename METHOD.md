@@ -56,12 +56,16 @@ For each shopper, predicted net gain equals risk × offer success × adjusted or
 
 This assumes equal response among potential leavers, one additional order, no change to other shoppers’ purchases and full offer cost for all contacts. A ranking model cannot learn the causal effect of a voucher from these invoices. A randomized trial would also need to check whether purchases were simply brought forward.
 
+## Break-even for the September list
+
+In [September](reports/september.csv), the adjusted order values of the 56 selected shoppers who went quiet total £16,454.37. At a 35% margin, one extra order from each would contribute £5,759.03. Divide the £525 budget by that contribution to get the break-even response rate of about 9.1%. This holds the original 150 contacts fixed and assumes the same response rate for each shopper who went quiet. The [sensitivity table](reports/sensitivity.csv) instead recalculates who qualifies when the rate changes.
+
 ## Score another file
 
 Use an export with the original headers `Invoice`, `StockCode`, `Description`, `Quantity`, `InvoiceDate`, `Price`, `Customer ID` and `Country`. Use numeric shopper IDs, dates in YYYY-MM-DD HH:MM:SS format and prices in pounds. Supply a complete 180 days of prior history. The date argument is the first prediction day.
 
 ```shell
-python score.py invoices.csv 2011-12-01 --limit 150
+python score.py private/invoices.csv 2011-12-01 --limit 150
 ```
 
-Keep the input and private_shortlist.csv out of public repositories. The dashboard uses only the supplied historical examples. It does not accept customer uploads. Applying this old UK model to another business requires new training and validation.
+Keep local inputs in a folder called `private`. Git ignores that folder and root-level CSV files including `private_shortlist.csv`, which contains the original shopper IDs. These files are still readable on your computer. The script checks that sales history reaches back 180 days and includes a sale in the final week before the forecast date. Those checks cannot detect gaps in the middle of an export. The dashboard uses only the supplied historical examples. It does not accept customer uploads. Applying this old UK model to another business requires new training and validation.

@@ -1,8 +1,12 @@
 """Score another invoice export with the UCI column names."""
 
 import argparse
-from train import joblib, pd, score, plan, snapshot, clean
-from customers import DAY
+import joblib
+import pandas as pd
+
+from customers import DAY, clean, snapshot
+from policy import plan
+from train import score
 
 
 def shortlist(path, date, limit):
@@ -10,15 +14,19 @@ def shortlist(path, date, limit):
         pd.read_csv(path, parse_dates=["InvoiceDate"], low_memory=False)
     )
     t = pd.Timestamp(date)
+    if pd.isna(t) or sales.InvoiceDate.isna().any() or refunds.InvoiceDate.isna().any():
+        raise ValueError("Provide valid invoice dates and a forecast date.")
+    # Later transactions cannot establish that the input was current at scoring time.
+    history = sales.loc[sales.InvoiceDate < t]
     if (
-        sales.InvoiceDate.min() > t - 180 * DAY
-        or sales.InvoiceDate.max() < t - 7 * DAY
-        or sales.empty
+        history.empty
+        or history.InvoiceDate.min() > t - 180 * DAY
+        or history.InvoiceDate.max() < t - 7 * DAY
     ):
         raise ValueError(
             "Supply at least 180 days of transactions through the week before the cutoff."
         )
-    x = snapshot(sales, refunds, t, label=False)
+    x = snapshot(history, refunds, t, label=False)
     if x.empty:
         raise ValueError("No eligible shoppers")
     return plan(score(joblib.load("model.joblib"), x), limit=limit)

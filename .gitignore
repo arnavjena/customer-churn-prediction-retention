@@ -1,0 +1,11 @@
+# Keep customer exports and locally generated contact lists off GitHub.
+/*.csv
+/private/
+/data/
+.env
+.env.*
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/

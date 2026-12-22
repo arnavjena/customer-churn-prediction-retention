@@ -1,8 +1,15 @@
 """Checks use small examples and the published tables. No network required."""
 
 import unittest
-from train import *
-from customers import DAY
+from io import StringIO
+
+import joblib
+import pandas as pd
+
+from customers import DAY, snapshot
+from policy import compare, plan
+from score import shortlist
+from train import F, predict
 
 
 class RetentionTests(unittest.TestCase):
@@ -62,6 +69,25 @@ class RetentionTests(unittest.TestCase):
         self.assertEqual(
             plan(x).case.tolist(), pd.read_csv("reports/shortlist.csv").case.tolist()
         )
+
+    def test_future_sale_cannot_make_a_stale_export_look_current(self):
+        csv = StringIO(
+            "Invoice,StockCode,Quantity,Price,Customer ID,InvoiceDate\n"
+            "1,12345,1,100,7,2011-01-01\n"
+            "2,12345,1,120,7,2011-10-22\n"
+            "3,12345,1,125,7,2011-11-10\n"
+            "4,12345,1,200,7,2011-12-02\n"
+        )
+        with self.assertRaisesRegex(ValueError, "180 days"):
+            shortlist(csv, "2011-12-01", 150)
+
+    def test_break_even_on_the_same_150_contacts(self):
+        september = pd.read_csv("reports/september.csv")
+        selected = plan(september)
+        contribution = (selected.left * selected.net_basket).sum() * 0.35
+        self.assertAlmostEqual(525 / contribution, 0.09116, places=4)
+        self.assertLess(contribution * 0.09, 525)
+        self.assertGreater(contribution * 0.10, 525)
 
     def test_pipeline(self):
         m = joblib.load("model.joblib")

@@ -6,11 +6,11 @@ Imagine a shop can afford to contact 150 regular shoppers. Should it pick the pe
 
 I tested these choices using two years of orders from a UK gift retailer. A customer counts as having left if they go **90 days without buying again**. They may still return later.
 
-[Read the worked example](analysis.ipynb) · [See the numbers](reports/strategies.csv) · [Check the method](METHOD.md)
+[UCI Online Retail II](https://archive.ics.uci.edu/dataset/502/online+retail+ii) · [Download the original workbook (ZIP)](https://archive.ics.uci.edu/static/public/502/online+retail+ii.zip) · [Read the worked example](analysis.ipynb) · [See the numbers](reports/strategies.csv) · [Check the method](METHOD.md)
 
 ![Interactive offer planner showing September results](reports/preview.png)
 
-**Try it yourself.** Download [index.html](index.html) using GitHub’s download button and open it in a browser. Change the offer success rate from 20% to 10%. Watch how quickly the case for spending £525 changes. No software setup is needed.
+**Try it yourself.** Download [index.html](https://github.com/arnavjena/customer-churn-prediction-retention/raw/refs/heads/main/index.html) using GitHub’s download button and open it in a browser. Change the offer success rate from 20% to 10%. Watch how quickly the case for spending £525 changes. No software setup is needed.
 
 ## What happened?
 
@@ -38,6 +38,10 @@ Consider a shopper with a 50% chance of leaving and a typical order of £200.
 3. The expected contribution is £7. Subtract £3.50 to contact them and the expected gain is **£3.50**.
 
 We rank people by this gain and skip anyone at or below zero. In the September replay, 56 selected shoppers went quiet. Under our assumptions, that means about 11 extra orders, £1,152 in contribution and **£627 after costs**, or £1.19 net per £1 spent. At 10% offer success the gain falls to **£51**. Contacting all 1,102 under the original assumptions would lose about £424.
+
+### When would the offer lose money?
+
+Keep the same 150 contacts. If the offer works for just 9% of the 56 shoppers who would have left, the campaign loses about £7. At 10% it earns about £51. The [break-even calculation](METHOD.md#break-even-for-the-september-list) puts the tipping point at **9.1%**. The key question for a pilot is how many extra purchases the voucher actually causes.
 
 ## What could go wrong?
 
